@@ -1,0 +1,249 @@
+/* --- ESTILOS GLOBALES Y FONDO ANIMADO --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, #1a237e, #4a148c, #0d47a1, #311b92);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- ENCABEZADO HEROICO --- */
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    animation: slideInDown 1s ease-out forwards;
+}
+
+.hero .car-image {
+    max-width: 80%;
+    margin: 2rem 0;
+    animation: zoomIn 1.2s ease-out forwards;
+}
+
+.hero p {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    max-width: 800px;
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeIn 1s 0.8s ease-in-out forwards;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideInDown { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes zoomIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+
+/* --- SECCIÓN DE EJERCICIOS Y TARJETAS --- */
+.challenges-section {
+    padding: 5rem 1rem;
+    animation: fadeIn 1s 1s ease-in-out forwards;
+    opacity: 0;
+}
+
+.challenge-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Efecto de Ola al pasar el mouse */
+.challenge-card::before {
+    content: '';
+    position: absolute;
+    bottom: -150%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 45% 40%;
+    transition: bottom 0.8s ease-in-out;
+    z-index: 0;
+    animation: wave-rotate 10s linear infinite;
+}
+
+.challenge-card:hover::before {
+    bottom: -80%;
+}
+
+@keyframes wave-rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.challenge-card .card-content {
+    position: relative;
+    z-index: 1;
+}
+
+.challenge-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+}
+
+.card-title {
+    font-weight: 600;
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.card-1 { border-left: 5px solid #03a9f4; }
+.card-2 { border-left: 5px solid #ffeb3b; }
+.card-3 { border-left: 5px solid #4caf50; }
+.card-4 { border-left: 5px solid #f44336; }
+
+/* --- BOTONES PERSONALIZADOS CON EFECTO RIPPLE --- */
+.btn-custom {
+    background: linear-gradient(45deg, #6200ea, #3d5afe);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    color: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple-effect 0.6s linear;
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+@keyframes ripple-effect {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* --- ESTILOS PARA LAS VENTANAS MODALES --- */
+.modal-content {
+    background-color: #2c304d;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+.modal-header, .modal-footer {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+.modal-title {
+    font-weight: 600;
+}
+
+/* Estilos para las pestañas dentro del modal */
+.nav-tabs {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.nav-tabs .nav-link {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    transition: all 0.3s ease;
+}
+
+.nav-tabs .nav-link.active {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-bottom: 2px solid #6200ea;
+}
+
+.tab-content {
+    padding-top: 1rem;
+}
+
+/* Estilos para el bloque de código */
+pre {
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    padding: 1.5rem;
+    border-radius: 10px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    border: 1px solid #444;
+}
+
+.code-comment { color: #6a9955; } /* Comentarios en verde */
+.code-keyword { color: #569cd6; } /* Palabras clave en azul */
+.code-function { color: #dcdcaa; } /* Funciones en amarillo */
+.code-string { color: #ce9178; } /* Strings en naranja */
+
+/* Estilos para los campos de ejecución */
+.form-control {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+}
+
+.form-control:focus {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(98, 0, 234, 0.5);
+    border-color: #6200ea;
+}
+
+.result-box {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+    min-height: 50px;
+    font-family: 'Courier New', monospace;
+}
+
+.tip-box {
+    background-color: rgba(76, 175, 80, 0.1);
+    border-left: 4px solid #4caf50;
+    padding: 1rem;
+    border-radius: 5px;
+}
+
+/* --- PIE DE PÁGINA --- */
+footer {
+    text-align: center;
+    padding: 2rem;
+    margin-top: 4rem;
+    background-color: rgba(0, 0, 0, 0.2);
+}

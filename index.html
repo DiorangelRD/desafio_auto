@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚗 Desafío de Lógica Automotriz</title>
+
+    <!-- Bootstrap 5.3.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Enlace a tu hoja de estilos CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <!-- ======================= -->
+    <!--  ENCABEZADO HEROICO     -->
+    <!-- ======================= -->
+    <header class="hero">
+        <div class="container">
+            <h1 class="display-3">🚗 Bienvenido al Desafío de Lógica con Estilo Automotriz</h1>
+            
+            <!-- =========== IMAGEN LOCAL FUNCIONAL =========== -->
+            <img src="porsche.jpg" alt="Porsche 911 GT3 RS en un garaje" class="img-fluid car-image">
+            
+            <p class="lead">
+                Explora 4 desafíos de lógica diseñados para acelerar tu mente y mejorar tus habilidades técnicas. ¡Piensa como un desarrollador, actúa como un piloto!
+            </p>
+        </div>
+    </header>
+
+    <!-- ======================= -->
+    <!--  SECCIÓN DE EJERCICIOS  -->
+    <!-- ======================= -->
+    <main class="container challenges-section">
+        <div class="row g-4 justify-content-center">
+
+            <!-- Tarjeta 1: Números Primos -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="challenge-card card-1">
+                    <div class="card-content">
+                        <div class="card-icon">🧮</div>
+                        <h3 class="card-title">Números Primos</h3>
+                        <p>Encuentra todos los números primos en un rango específico.</p>
+                        <button class="btn btn-custom" data-bs-toggle="modal" data-bs-target="#primeModal">
+                            🔍 Ver solución
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta 2: Serie Fibonacci -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="challenge-card card-2">
+                    <div class="card-content">
+                        <div class="card-icon">🧠</div>
+                        <h3 class="card-title">Serie Fibonacci</h3>
+                        <p>Genera la famosa secuencia de Fibonacci hasta un número límite.</p>
+                        <button class="btn btn-custom" data-bs-toggle="modal" data-bs-target="#fibonacciModal">
+                            🔍 Ver solución
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta 3: Cálculo de IMC -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="challenge-card card-3">
+                    <div class="card-content">
+                        <div class="card-icon">⚙️</div>
+                        <h3 class="card-title">Cálculo de IMC</h3>
+                        <p>Calcula el Índice de Masa Corporal y clasifica el resultado.</p>
+                        <button class="btn btn-custom" data-bs-toggle="modal" data-bs-target="#imcModal">
+                            🔍 Ver solución
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta 4: Palabra Palíndroma -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="challenge-card card-4">
+                    <div class="card-content">
+                        <div class="card-icon">🔄</div>
+                        <h3 class="card-title">Palabra Palíndroma</h3>
+                        <p>Verifica si una palabra o frase se lee igual al derecho y al revés.</p>
+                        <button class="btn btn-custom" data-bs-toggle="modal" data-bs-target="#palindromeModal">
+                            🔍 Ver solución
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ======================= -->
+    <!--     PIE DE PÁGINA       -->
+    <!-- ======================= -->
+    <footer>
+        <p>🚀 Desarrollado para mentes curiosas que aman los desafíos. ¡Sigue explorando, sigue aprendiendo!</p>
+    </footer>
+
+
+    <!-- =================================================================== -->
+    <!--           TODOS LOS MODALES (AHORA SÍ ESTÁN COMPLETOS)              -->
+    <!-- =================================================================== -->
+
+    <!-- Modal 1: Números Primos -->
+    <div class="modal fade" id="primeModal" tabindex="-1" aria-labelledby="primeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="primeModalLabel">🧮 Desafío: Números Primos</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-tabs" id="primeTabs" role="tablist">
+                        <li class="nav-item" role="presentation"><button class="nav-link active" id="prime-exec-tab" data-bs-toggle="tab" data-bs-target="#prime-exec" type="button" role="tab">Ejecución</button></li>
+                        <li class="nav-item" role="presentation"><button class="nav-link" id="prime-code-tab" data-bs-toggle="tab" data-bs-target="#prime-code" type="button" role="tab">Código y Explicación</button></li>
+                        <li class="nav-item" role="presentation"><button class="nav-link" id="prime-tips-tab" data-bs-toggle="tab" data-bs-target="#prime-tips" type="button" role="tab">Tips de Optimización</button></li>
+                    </ul>
+                    <div class="tab-content pt-3">
+                        <div class="tab-pane fade show active" id="prime-exec" role="tabpanel">
+                            <p>Introduce un rango para encontrar los números primos:</p>
+                            <div class="row g-2">
+                                <div class="col"><input type="number" id="primeStart" class="form-control" placeholder="Desde" value="1"></div>
+                                <div class="col"><input type="number" id="primeEnd" class="form-control" placeholder="Hasta" value="100"></div>
+                            </div>
+                            <button id="runPrime" class="btn btn-custom mt-3">Calcular Primos</button>
+                            <div id="primeResult" class="result-box mt-3">Los resultados aparecerán aquí.</div>
+                        </div>
+                        <div class="tab-pane fade" id="prime-code" role="tabpanel">
+                            <h6>Explicación del Código</h6>
+                            <p>Para encontrar los números primos en un rango, iteramos a través de cada número y usamos una función auxiliar <code>isPrime</code> para verificar si es primo. Un número es primo si solo es divisible por 1 y por sí mismo. La función <code>isPrime</code> comprueba divisores desde 2 hasta la raíz cuadrada del número para ser eficiente.</p>
+                            <pre><code class="language-javascript"><span class="code-comment">// Función para verificar si un número es primo</span>
+<span class="code-keyword">function</span> <span class="code-function">isPrime</span>(<span class="code-keyword">num</span>) { ... }</code></pre>
+                        </div>
+                         <div class="tab-pane fade" id="prime-tips" role="tabpanel">
+                             <h6>Tips de Optimización</h6>
+                             <div class="tip-box">
+                                 <p><strong>Criba de Eratóstenes:</strong> Para rangos muy grandes, el método de la "Criba de Eratóstenes" es mucho más rápido.</p>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal 2: Serie Fibonacci -->
+    <div class="modal fade" id="fibonacciModal" tabindex="-1" aria-labelledby="fibonacciModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="fibonacciModalLabel">🧠 Desafío: Serie Fibonacci</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-tabs" id="fibonacciTabs" role="tablist">
+                        <li class="nav-item" role="presentation"><button class="nav-link active" id="fibo-exec-tab" data-bs-toggle="tab" data-bs-target="#fibo-exec" type="button" role="tab">Ejecución</button></li>
+                        <li class="nav-item" role="presentation"><button class="nav-link" id="fibo-code-tab" data-bs-toggle="tab" data-bs-target="#fibo-code" type="button" role="tab">Código y Explicación</button></li>
+                        <li class="nav-item" role="presentation"><button class="nav-link" id="fibo-tips-tab" data-bs-toggle="tab" data-bs-target="#fibo-tips" type="button" role="tab">Tips de Optimización</button></li>
+                    </ul>
+                    <div class="tab-content pt-3">
+                        <div class="tab-pane fade show active" id="fibo-exec" role="tabpanel">
+                             <p>Introduce el número de elementos de la serie a generar:</p>
+                             <input type="number" id="fiboLimit" class="form-control" placeholder="Número de elementos" value="15">
+                             <button id="runFibo" class="btn btn-custom mt-3">Generar Serie</button>
+                             <div id="fiboResult" class="result-box mt-3">Los resultados aparecerán aquí.</div>
+                        </div>
+                        <div class="tab-pane fade" id="fibo-code" role="tabpanel">
+                            <h6>Explicación del Código</h6>
+                            <p>La serie de Fibonacci es una secuencia donde cada número es la suma de los dos anteriores, comenzando con 0 y 1.</p>
+                            <pre><code class="language-javascript"><span class="code-keyword">function</span> <span class="code-function">generateFibonacci</span>(<span class="code-keyword">limit</span>) { ... }</code></pre>
+                        </div>
+                        <div class="tab-pane fade" id="fibo-tips" role="tabpanel">
+                            <h6>Tips de Optimización</h6>
+                            <div class="tip-box">
+                                <p><strong>Memoización:</strong> Si se optara por una solución recursiva, la "memoización" sería crucial para no recalcular valores.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Cálculo de IMC -->
+    <div class="modal fade" id="imcModal" tabindex="-1" aria-labelledby="imcModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="imcModalLabel">⚙️ Desafío: Cálculo de IMC</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-tabs" id="imcTabs" role="tablist">
+                        <li class="nav-item" role="presentation"><button class="nav-link active" id="imc-exec-tab" data-bs-toggle="tab" data-bs-target="#imc-exec" type="button" role="tab">Ejecución</button></li>
+                        <li class="nav-item" role="presentation"><button class="nav-link" id="imc-code-tab" data-bs-toggle="tab" data-bs-target="#imc-code" type="button" role="tab">Código y Explicación</button></li>
+                        <li class="nav-item" role="presentation"><button class="nav-link" id="imc-tips-tab" data-bs-toggle="tab" data-bs-target="#imc-tips" type="button" role="tab">Fórmula</button></li>
+                    </ul>
+                    <div class="tab-content pt-3">
+                        <div class="tab-pane fade show active" id="imc-exec" role="tabpanel">
+                            <p>Introduce tu peso y altura para calcular el IMC:</p>
+                             <div class="row g-2">
+                                <div class="col"><input type="number" id="imcWeight" class="form-control" placeholder="Peso (libras)" value="150"></div>
+                                <div class="col"><input type="number" step="0.01" id="imcHeight" class="form-control" placeholder="Altura (metros)" value="1.75"></div>
+                            </div>
+                             <button id="runImc" class="btn btn-custom mt-3">Calcular IMC</button>
+                             <div id="imcResult" class="result-box mt-3">Los resultados aparecerán aquí.</div>
+                        </div>
+                        <div class="tab-pane fade" id="imc-code" role="tabpanel">
+                             <h6>Explicación del Código</h6>
+                             <p>El código primero convierte el peso de libras (lb) a kilogramos (kg), y luego aplica la fórmula estándar del IMC.</p>
+                             <pre><code class="language-javascript"><span class="code-keyword">function</span> <span class="code-function">calculateIMC</span>(<span class="code-keyword">weightLb</span>, <span class="code-keyword">heightM</span>) { ... }</code></pre>
+                        </div>
+                         <div class="tab-pane fade" id="imc-tips" role="tabpanel">
+                             <h6>Fórmula del IMC</h6>
+                             <div class="tip-box">
+                                 <h4>Fórmula: <code>IMC = peso (kg) / [altura (m)]²</code></h4>
+                                 <p>Es una medida que relaciona el peso y la altura de una persona.</p>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: Palabra Palíndroma -->
+    <div class="modal fade" id="palindromeModal" tabindex="-1" aria-labelledby="palindromeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="palindromeModalLabel">🔄 Desafío: Palabra Palíndroma</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-tabs" id="palindromeTabs" role="tablist">
+                        <li class="nav-item" role="presentation"><button class="nav-link active" id="pal-exec-tab" data-bs-toggle="tab" data-bs-target="#pal-exec" type="button" role="tab">Ejecución</button></li>
+                        <li class="nav-item" role="presentation"><button class="nav-link" id="pal-code-tab" data-bs-toggle="tab" data-bs-target="#pal-code" type="button" role="tab">Código y Explicación</button></li>
+                        <li class="nav-item" role="presentation"><button class="nav-link" id="pal-tips-tab" data-bs-toggle="tab" data-bs-target="#pal-tips" type="button" role="tab">Lógica</button></li>
+                    </ul>
+                    <div class="tab-content pt-3">
+                         <div class="tab-pane fade show active" id="pal-exec" role="tabpanel">
+                            <p>Introduce una palabra o frase para ver si es palíndroma:</p>
+                            <input type="text" id="palindromeText" class="form-control" placeholder="Ej: Anita lava la tina" value="A man a plan a canal Panama">
+                            <button id="runPalindrome" class="btn btn-custom mt-3">Verificar</button>
+                            <div id="palindromeResult" class="result-box mt-3">Los resultados aparecerán aquí.</div>
+                        </div>
+                        <div class="tab-pane fade" id="pal-code" role="tabpanel">
+                            <h6>Explicación del Código</h6>
+                            <p>Para verificar si un texto es palíndromo, primero debemos "limpiarlo" y luego compararlo con su versión invertida.</p>
+                            <pre><code class="language-javascript"><span class="code-keyword">function</span> <span class="code-function">isPalindrome</span>(<span class="code-keyword">text</span>) { ... }</code></pre>
+                        </div>
+                        <div class="tab-pane fade" id="pal-tips" role="tabpanel">
+                            <h6>Lógica Detallada</h6>
+                            <div class="tip-box">
+                                <p><strong>Paso 1: Normalización.</strong><br><strong>Paso 2: Inversión.</strong><br><strong>Paso 3: Comparación.</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Bootstrap JS (necesario para los modales) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <!-- Enlace a tu archivo JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
